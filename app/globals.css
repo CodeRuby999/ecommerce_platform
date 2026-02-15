@@ -1,0 +1,281 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated theme with purple #6C1EFA replacing previous purple */
+  --background: oklch(0.98 0.01 120); /* Clean white background */
+  --foreground: oklch(0.15 0.02 140); /* Dark text */
+  --card: oklch(0.96 0.01 115); /* Very light tinted white */
+  --card-foreground: oklch(0.18 0.02 135);
+  --popover: oklch(0.97 0.01 118);
+  --popover-foreground: oklch(0.16 0.02 138);
+  /* Changed primary color to #6C1EFA */
+  --primary: oklch(0.55 0.25 285); /* Purple #6C1EFA */
+  --primary-foreground: oklch(0.98 0.01 120);
+  --secondary: oklch(0.75 0.12 85); /* Gold remains */
+  --secondary-foreground: oklch(0.15 0.02 140);
+  --muted: oklch(0.92 0.02 125);
+  --muted-foreground: oklch(0.45 0.03 140);
+  --accent: oklch(0.68 0.15 80); /* Rich gold accent */
+  --accent-foreground: oklch(0.98 0.01 120);
+  --destructive: oklch(0.65 0.15 25);
+  --destructive-foreground: oklch(0.98 0.01 120);
+  --border: oklch(0.88 0.02 130);
+  --input: oklch(0.94 0.01 122);
+  /* Updated ring color to new purple */
+  --ring: oklch(0.55 0.25 285 / 0.3);
+  /* Updated chart colors to use new purple #6C1EFA */
+  --chart-1: oklch(0.55 0.25 285); /* Primary purple #6C1EFA */
+  --chart-2: oklch(0.75 0.12 85); /* Gold */
+  --chart-3: oklch(0.45 0.22 280); /* Darker purple */
+  --chart-4: oklch(0.65 0.1 75); /* Light gold */
+  --chart-5: oklch(0.35 0.18 290); /* Deep purple */
+  --radius: 0.5rem;
+  --sidebar: oklch(0.96 0.01 115);
+  --sidebar-foreground: oklch(0.18 0.02 135);
+  --sidebar-primary: oklch(0.94 0.01 122);
+  --sidebar-primary-foreground: oklch(0.45 0.03 140);
+  /* Updated sidebar accent to new purple */
+  --sidebar-accent: oklch(0.55 0.25 285);
+  --sidebar-accent-foreground: oklch(0.98 0.01 120);
+  --sidebar-border: oklch(0.88 0.02 130);
+  /* Updated sidebar ring to new purple */
+  --sidebar-ring: oklch(0.55 0.25 285 / 0.3);
+}
+
+.dark {
+  /* Dark mode with new purple colors */
+  --background: oklch(0.12 0.02 140); /* Dark background */
+  --foreground: oklch(0.92 0.02 120); /* Light text */
+  --card: oklch(0.15 0.02 135);
+  --card-foreground: oklch(0.88 0.02 125);
+  --popover: oklch(0.13 0.02 138);
+  --popover-foreground: oklch(0.9 0.02 122);
+  /* Updated primary to brighter version of #6C1EFA for dark mode */
+  --primary: oklch(0.65 0.25 285); /* Brighter purple for dark mode */
+  --primary-foreground: oklch(0.12 0.02 140);
+  --secondary: oklch(0.75 0.12 85); /* Gold remains vibrant */
+  --secondary-foreground: oklch(0.12 0.02 140);
+  --muted: oklch(0.18 0.02 142);
+  --muted-foreground: oklch(0.65 0.03 135);
+  --accent: oklch(0.78 0.15 80); /* Brighter gold for dark mode */
+  --accent-foreground: oklch(0.12 0.02 140);
+  --destructive: oklch(0.75 0.15 25);
+  --destructive-foreground: oklch(0.92 0.02 120);
+  --border: oklch(0.22 0.02 145);
+  --input: oklch(0.16 0.02 138);
+  /* Updated ring to new purple #6C1EFA for dark mode */
+  --ring: oklch(0.65 0.25 285 / 0.4);
+  /* Updated chart colors for dark mode with new purple #6C1EFA */
+  --chart-1: oklch(0.65 0.25 285);
+  --chart-2: oklch(0.75 0.12 85);
+  --chart-3: oklch(0.55 0.22 280);
+  --chart-4: oklch(0.65 0.1 75);
+  --chart-5: oklch(0.45 0.18 290);
+  --sidebar: oklch(0.15 0.02 135);
+  --sidebar-foreground: oklch(0.88 0.02 125);
+  --sidebar-primary: oklch(0.16 0.02 138);
+  --sidebar-primary-foreground: oklch(0.65 0.03 135);
+  /* Updated sidebar accent to new purple #6C1EFA for dark mode */
+  --sidebar-accent: oklch(0.65 0.25 285);
+  --sidebar-accent-foreground: oklch(0.12 0.02 140);
+  --sidebar-border: oklch(0.22 0.02 145);
+  /* Updated sidebar ring to new purple #6C1EFA for dark mode */
+  --sidebar-ring: oklch(0.65 0.25 285 / 0.4);
+}
+
+/* Updated animated gradient keyframes to use new purple #6C1EFA */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gradient-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes gradient-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Updated glow animation to use new purple #6C1EFA */
+@keyframes omnilife-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px oklch(0.55 0.25 285 / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px oklch(0.55 0.25 285 / 0.5), 0 0 40px oklch(0.75 0.12 85 / 0.3);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-manrope);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* Utility classes for Omnilife-themed animated gradients */
+@layer utilities {
+  .gradient-animated {
+    background: linear-gradient(
+      -45deg,
+      oklch(0.55 0.25 285),
+      oklch(0.75 0.12 85),
+      oklch(0.45 0.22 280),
+      oklch(0.65 0.1 75)
+    );
+    background-size: 400% 400%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  .gradient-pulse {
+    background: linear-gradient(135deg, oklch(0.55 0.25 285 / 0.1), oklch(0.75 0.12 85 / 0.1));
+    animation: gradient-pulse 3s ease-in-out infinite;
+  }
+
+  .gradient-border {
+    position: relative;
+    background: var(--card);
+  }
+
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    background: linear-gradient(45deg, oklch(0.55 0.25 285), oklch(0.75 0.12 85), oklch(0.45 0.22 280));
+    border-radius: inherit;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: xor;
+    animation: gradient-rotate 6s linear infinite;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, oklch(0.55 0.25 285), oklch(0.75 0.12 85));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-gradient {
+    background: radial-gradient(
+      ellipse at center,
+      oklch(0.55 0.25 285 / 0.15) 0%,
+      oklch(0.75 0.12 85 / 0.1) 25%,
+      transparent 70%
+    );
+    animation: gradient-pulse 4s ease-in-out infinite;
+  }
+
+  .omnilife-glow {
+    animation: omnilife-glow 3s ease-in-out infinite;
+  }
+
+  .omnilife-gradient {
+    background: linear-gradient(135deg, oklch(0.55 0.25 285) 0%, oklch(0.75 0.12 85) 100%);
+  }
+
+  .omnilife-text {
+    background: linear-gradient(135deg, oklch(0.55 0.25 285), oklch(0.75 0.12 85));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 600;
+  }
+  .shine-box {
+    overflow: hidden;   /* para que no se salga */
+  }
+  
+  .shine-box::before {
+    content: "";
+    position: absolute;
+    top: -150%;
+    left: -150%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      135deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.5) 50%,
+      transparent 60%
+    );
+    animation: shineDiagonal 6s linear infinite;
+  }
+  
+  @keyframes shineDiagonal {
+    0% {
+      top: -150%;
+      left: -150%;
+    }
+    100% {
+      top: 150%;
+      left: 150%;
+    }
+  }
+  
+}
